@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\Currency;
+use App\Enums\OrderStatus;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
@@ -15,6 +16,8 @@ return new class extends Migration
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained();
+            $table->string('code')->nullable();
+            $table->integer('status')->default(OrderStatus::PENDING_PAYMENT->value);
             $table->unsignedBigInteger('total');
             $table->timestamps();
         });
@@ -26,6 +29,7 @@ return new class extends Migration
             $table->unsignedInteger('quantity');
             $table->string('currency')->default(Currency::NGN->value);
             $table->unsignedBigInteger('price');
+            $table->timestamps();
         });
     }
 

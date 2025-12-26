@@ -4,21 +4,23 @@ namespace App\Service;
 use App\Models\User;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Enums\OrderStatus;
 use Illuminate\Support\Facades\DB;
 use App\Jobs\LowStockNotificationJob;
 
 class CheckoutService
 {
-    public function checkout(User $user)
+    public function checkout(User $user): Order
     {
         $cart = $user->cart()->with('items.product')->first();
 
-        DB::transaction(function () use ($cart, $user) {
+        return DB::transaction(function () use ($cart, $user) {
             $order = Order::create([
                 'user_id' => $user->id,
                 'total' => $cart->items->sum(
                     fn ($item) => $item->quantity * $item->product->price
                 ),
+                'status' => OrderStatus::COMPLETED->value
             ]);
 
             foreach ($cart->items as $item) {
@@ -29,11 +31,12 @@ class CheckoutService
                     'product_id' => $item->product_id,
                     'quantity' => $item->quantity,
                     'price' => $item->product->price,
+                    'currency' => $item->product->currency,
                 ]);
 
                 if (
                     $item->product->quantity <=
-                    $item->product->low_stock_threshold
+                    config("app.low_stock_threshold")
                 ) {
                     LowStockNotificationJob::dispatch($item->product);
                 }
@@ -41,9 +44,7 @@ class CheckoutService
 
             $cart->items()->delete();
 
-            // $order = app(CheckoutService::class)->checkout(auth()->user());
-
-            return redirect()->route('orders.show', $order);
+            return $order;
         });
     }
 }

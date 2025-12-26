@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use Livewire\Component;
 use App\Models\CartItem;
+use App\Service\CheckoutService;
 
 class Cart extends Component
 {
@@ -40,8 +41,27 @@ class Cart extends Component
     public function removeItem(CartItem $item)
     {
         $item->delete();
+        $this->dispatch('cartUpdated')->to(CartIndicator::class);
         session()->flash('success', 'Item removed from cart.');
     }
+
+    public function checkout()
+    {
+        if (
+            ! request()->user()->cart ||
+            request()->user()->cart->items->isEmpty()
+        ) {
+            session()->flash('error', 'Your cart is empty.');
+            return;
+        }
+
+        $order = app(CheckoutService::class)->checkout(request()->user());
+
+        $this->dispatch('cartUpdated')->to(CartIndicator::class);
+
+        return redirect()->route('orders.show', $order);
+    }
+    
     public function render()
     {
         return view('livewire.cart', [

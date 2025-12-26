@@ -15,7 +15,9 @@
                 <flux:navlist.group :heading="__('Platform')" class="grid">
                     <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>{{ __('Dashboard') }}</flux:navlist.item>
                     
-                    <flux:navlist.item target="_blank" icon="home" :href="route('products.index')" :current="request()->routeIs('products.index')" wire:navigate>{{ __('Visit Store') }}</flux:navlist.item>
+                    <flux:navlist.item target="_blank" icon="shopping-bag" :href="route('products.index')" :current="request()->routeIs('products.index')" wire:navigate>{{ __('Visit Store') }}</flux:navlist.item>
+
+                    <flux:navlist.item icon="shopping-cart" :href="route('orders.index')" :current="request()->routeIs('orders.index')" wire:navigate>{{ __('Orders') }}</flux:navlist.item>
                 </flux:navlist.group>
             </flux:navlist>
 

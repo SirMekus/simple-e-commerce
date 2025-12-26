@@ -49,7 +49,8 @@
             {{ $cart->total }}
         </p>
 
-        <button class="mt-4 bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700">
+        <button wire:click="checkout"
+        wire:loading.attr="disabled" class="mt-4 bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">
             Checkout
         </button>
     </div>

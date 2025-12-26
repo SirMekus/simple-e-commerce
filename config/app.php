@@ -124,5 +124,6 @@ return [
     ],
 
     'low_stock_threshold' => env('LOW_STOCK_THRESHOLD', 3),
-
+    
+    'default_currency' => env('DEFAULT_CURRENCY', 'NGN'),
 ];

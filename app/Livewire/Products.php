@@ -23,13 +23,12 @@ class Products extends Component
         $item->increment('quantity');
 
         session()->flash('success', "{$product->name} added to cart.");
+
+        $this->dispatch('cartUpdated')->to(CartIndicator::class);
     }
     
     public function render()
     {
-        // dd(Product::where('quantity', '>', 0)->get());
-        // $products = Product::where('quantity', '>', 0)->get();
-        // dd($products[0]->image);
         return view('livewire.products', [
             'products' => Product::where('quantity', '>', 0)->get()
         ]);

@@ -25,7 +25,10 @@ Route::middleware(['auth'])->group(function () {
 
     Route::view('products', 'products.index')->name('products.index');
     Route::view('cart', 'cart.index')->name('cart.index');
-    // Route::get('/orders/{order}', OrderController::class)->name('orders.show');
+    Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+    Route::get('/orders/{order}', [OrderController::class, 'show'])
+        ->can('view', 'order')
+        ->name('orders.show');
 
     Route::get('settings/two-factor', TwoFactor::class)
         ->middleware(
